@@ -1,0 +1,98 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background-color: #13131a;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.signupcontainer {
+    width: 320px;
+    padding: 32px 28px;
+    background-color: #1a1a27;
+    border: 1px solid #2a2a3d;
+    border-radius: 12px;
+    text-align: center;
+}
+
+h2 {
+    font-size: 22px;
+    font-weight: 600;
+    color: #fff;
+    margin-bottom: 24px;
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+}
+
+input {
+    margin: 6px 0;
+    padding: 10px 14px;
+    background: #13131a;
+    border: 1px solid #2a2a3d;
+    border-radius: 8px;
+    color: #fff;
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.2s;
+}
+
+input::placeholder {
+    color: #555;
+}
+
+input:focus {
+    border-color: #555;
+}
+
+.sub {
+    margin-top: 16px;
+    padding: 10px;
+    background-color: #a78bfa;
+    color: #13131a;
+    border: none;
+    border-radius: 20px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 600;
+    width: 120px;
+    align-self: center;
+    transition: background-color 0.2s;
+    margin-bottom: 20px;
+}
+
+.sub:hover {
+    background-color: #c4b5fd;
+}
+
+a {
+    color: #a78bfa;
+    text-decoration: none;
+    font-size: 13px;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+h6 {
+    color: #666;
+    font-size: 13px;
+    font-weight: 400;
+    margin: 5px 0;
+}
+
+.error {
+    color: #f87171;
+    font-size: 13px;
+    margin-bottom: 12px;
+}

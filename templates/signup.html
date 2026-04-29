@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{{ url_for('static', filename='signupstyle.css') }}">
+    <title>Booking System</title>
+</head>
+<body>
+    <div class="signupcontainer">
+        <h2>Sign Up</h2>
+        <form action="/signup" method="POST">
+            <input type="username" name="username" placeholder="username" required>
+            <input type="password" name="password" placeholder="password" required>
+            <button class="sub" type="submit">Sign Up</button>
+        </form>
+
+        <h6>Already have an account? <a href="/login">Login</a></h6>
+    </div>
+
+
+
+    <script src="script.js"></script>
+</body>
+</html>

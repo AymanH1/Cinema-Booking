@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{{ url_for('static', filename='loginstyle.css') }}">
+    <title>Booking System</title>
+</head>
+<body>
+    <div class="logincontainer">
+        <h2>Login</h2>
+        <form action="/login" method="POST">
+            <input type="username" placeholder="username" name="username" required>
+            <input type="password" placeholder="password" name="password" required>
+            <button class="sub" type="submit">Login</button>
+        </form>
+
+        <h6>Don't have an account? <a href="/signup">Register</a></h6>
+        <h6>Forgot your password? <a href="/forgot-password">Click here</a></h6>
+    </div>
+
+
+
+    <script src="script.js"></script>
+</body>
+</html>

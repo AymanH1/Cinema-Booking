@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Select Seats</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='seatsstyle.css') }}">
+</head>
+<body>
+
+    <h1>Select Your Seats</h1>
+    <p>{{ movie[1] }} — {{ movie[3] }}</p>
+
+    {% if request.args.get('error') == 'booking_failed' %}
+        <p style="color: red;">One or more seats were already taken. Please try again.</p>
+    {% endif %}
+
+    <div class="screen">SCREEN</div>
+
+    <form method="POST" action="/book_seats">
+
+        <input type="hidden" name="movie_id" value="{{ movie_id }}">
+
+        <div class="seating">
+            {% for row_letter in ['A', 'B', 'C', 'D'] %}
+            <div class="row">
+                {% for i in range(1, 11) %}
+                    {% set seat = row_letter ~ i %}
+                    <div class="seat">
+                        <input type="checkbox" name="seats" value="{{ seat }}" id="{{ seat }}"
+                        {% if seat in booked_seats %}disabled{% endif %}>
+                        <label for="{{ seat }}"></label>
+                    </div>
+                    {% if i == 5 %}<div class="aisle"></div>{% endif %}
+                {% endfor %}
+            </div>
+            {% endfor %}
+        </div>
+
+        <button type="submit" class="checkout">Book Seats</button>
+
+    </form>
+
+</body>
+</html>

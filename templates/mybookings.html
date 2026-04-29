@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Bookings</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='mybookingsstyle.css') }}">
+</head>
+<body>
+
+    <nav class="nav">
+        <a href="/booking">Browse Movies</a>
+        <a href="/logout">Logout</a>
+    </nav>
+
+    <h1>My Bookings</h1>
+    <p class="subtitle">{{ username }}</p>
+
+    <div class="bookings-container">
+        {% if bookings %}
+            {% for b in bookings %}
+            <div class="booking-card">
+                <div class="booking-info">
+                    <div class="booking-movie">{{ b[0] }}</div>
+                    <div class="booking-datetime">{{ b[1] }}</div>
+                </div>
+                <div class="booking-right">
+                    <div class="booking-seat">Seat {{ b[3] }}</div>
+                    <div class="booking-price">£{{ b[2] }}</div>
+                </div>
+            </div>
+            {% endfor %}
+        {% else %}
+            <div class="empty">
+                No bookings yet.
+            </div>
+        {% endif %}
+    </div>
+
+</body>
+</html>

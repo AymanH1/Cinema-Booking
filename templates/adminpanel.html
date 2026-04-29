@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='adminpanelstyle.css') }}">
+</head>
+<body>
+
+    <nav class="nav">
+        <a href="/logout">Logout</a>
+    </nav>
+
+    <h1>Admin Panel</h1>
+    <p class="subtitle">Manage movies and showings</p>
+
+    <div class="content">
+
+        <div class="card">
+            <h2>Add a movie</h2>
+            <form action="/adminpanel" method="POST">
+                <input type="hidden" name="action" value="add">
+                <input type="text" name="movie" placeholder="Movie title">
+                <input type="text" name="duration" placeholder="Duration (e.g. 2h 15m)">
+                <input type="text" name="date_time" placeholder="Date and time">
+                <input type="number" name="price" placeholder="Price (£)">
+                <button type="submit" class="btn-add">Add Movie</button>
+            </form>
+        </div>
+
+        <div class="card">
+            <h2>Current movies</h2>
+            {% if movies %}
+                {% for movie in movies %}
+                <div class="movie-card">
+                    <div class="movie-info">
+                        <div class="movie-name">{{ movie[1] }}</div>
+                        <div class="movie-meta">{{ movie[2] }} &nbsp;·&nbsp; {{ movie[3] }}</div>
+                    </div>
+                    <div class="movie-price">£{{ movie[4] }}</div>
+                    <form action="/adminpanel" method="POST">
+                        <input type="hidden" name="action" value="delete">
+                        <input type="hidden" name="movie_id" value="{{ movie[0] }}">
+                        <button type="submit" class="btn-delete">Delete</button>
+                    </form>
+                </div>
+                {% endfor %}
+            {% else %}
+                <p style="color: #555; font-size: 14px; text-align: center; padding: 20px 0;">No movies added yet.</p>
+            {% endif %}
+        </div>
+
+    </div>
+
+</body>
+</html>

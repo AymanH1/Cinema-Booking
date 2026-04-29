@@ -1,0 +1,159 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    background-color: #13131a;
+    font-family: 'Segoe UI', sans-serif;
+    min-height: 100vh;
+    color: #fff;
+}
+
+.nav {
+    position: fixed;
+    top: 20px;
+    right: 28px;
+    display: flex;
+    gap: 10px;
+    z-index: 100;
+}
+
+.nav a {
+    text-decoration: none;
+    font-size: 14px;
+    color: #aaa;
+    background: #1e1e2e;
+    padding: 8px 16px;
+    border-radius: 20px;
+    border: 1px solid #2e2e42;
+    transition: color 0.2s, border-color 0.2s;
+}
+
+.nav a:hover {
+    color: #fff;
+    border-color: #555;
+}
+
+h1 {
+    text-align: center;
+    padding-top: 60px;
+    font-size: 28px;
+    font-weight: 600;
+    letter-spacing: -0.5px;
+}
+
+.subtitle {
+    text-align: center;
+    color: #666;
+    font-size: 14px;
+    margin: 8px 0 36px;
+}
+
+.content {
+    max-width: 700px;
+    margin: 0 auto;
+    padding: 0 24px 60px;
+}
+
+.card {
+    background: #1a1a27;
+    border: 1px solid #2a2a3d;
+    border-radius: 12px;
+    padding: 24px;
+    margin-bottom: 24px;
+}
+
+.card h2 {
+    font-size: 16px;
+    font-weight: 600;
+    color: #fff;
+    margin-bottom: 16px;
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+input {
+    padding: 10px 14px;
+    background: #13131a;
+    border: 1px solid #2a2a3d;
+    border-radius: 8px;
+    color: #fff;
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.2s;
+}
+
+input::placeholder { color: #555; }
+input:focus { border-color: #555; }
+
+.btn-add {
+    margin-top: 6px;
+    padding: 10px;
+    background-color: #a78bfa;
+    color: #13131a;
+    border: none;
+    border-radius: 20px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 600;
+    width: 120px;
+    align-self: center;
+    transition: background-color 0.2s;
+}
+
+.btn-add:hover { background-color: #c4b5fd; }
+
+.movie-card {
+    background: #13131a;
+    border: 1px solid #2a2a3d;
+    border-radius: 10px;
+    padding: 16px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 10px;
+}
+
+.movie-info {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.movie-name {
+    font-size: 15px;
+    font-weight: 600;
+    color: #fff;
+}
+
+.movie-meta {
+    font-size: 13px;
+    color: #777;
+}
+
+.movie-price {
+    font-size: 13px;
+    font-weight: 600;
+    color: #a78bfa;
+    flex-shrink: 0;
+}
+
+.btn-delete {
+    background: none;
+    border: 1px solid #3a2a2a;
+    color: #f87171;
+    font-size: 13px;
+    padding: 6px 14px;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: background 0.2s, border-color 0.2s;
+    flex-shrink: 0;
+}
+
+.btn-delete:hover {
+    background: #2a1a1a;
+    border-color: #f87171;
+}
